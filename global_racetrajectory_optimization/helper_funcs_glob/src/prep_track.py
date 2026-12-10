@@ -2,6 +2,15 @@ import numpy as np
 import trajectory_planning_helpers as tph
 import sys
 import matplotlib.pyplot as plt
+from scipy import interpolate, spatial
+
+
+def _dist_to_p(t_glob: np.ndarray, path: list, p: np.ndarray) -> float:
+    """tph 0.79's dist_to_p with the spline point flattened: newer SciPy requires 1-D vectors."""
+    return spatial.distance.euclidean(p, np.ravel(interpolate.splev(t_glob, path)))
+
+
+tph.spline_approximation.dist_to_p = _dist_to_p
 
 
 def prep_track(reftrack_imp: np.ndarray,
